@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一桿「稱仔」－日治時代的悲歌</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background elements -->
+    <div class="bg-image"></div>
+    <div class="overlay"></div>
+
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h1>一桿「稱仔」</h1>
+            <p class="subtitle">賴和筆下的日治台灣悲歌</p>
+            <div class="user-info-input">
+                <input type="text" id="class-input" placeholder="請輸入班級 (例如：一年一班)" required>
+                <input type="text" id="student-id-input" placeholder="請輸入學號或姓名" required>
+            </div>
+            <div class="rules">
+                <h3>遊戲規則</h3>
+                <p>本遊戲共有四個關卡，總計 25 題。每題必須答對才能進入下一題。</p>
+                <ul>
+                    <li>第一次答對：得 4 分</li>
+                    <li>第二次答對：得 2 分</li>
+                    <li>第三次答對：得 1 分</li>
+                    <li>第四次答對：得 0 分</li>
+                </ul>
+            </div>
+            <button id="start-btn" class="btn primary">開始挑戰</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <div class="header">
+                <div class="progress">
+                    <span id="level-title">第一關：日治時期的背景知識</span>
+                    <span id="question-counter">1 / 25</span>
+                </div>
+                <div class="score-display">分數：<span id="score">0</span></div>
+            </div>
+            
+            <div class="content-box">
+                <div class="image-container">
+                    <img id="question-image" src="../unnamed.png" alt="情境插圖">
+                    <div id="image-source" style="font-size: 0.8rem; color: #888; margin-top: 5px;"></div>
+                </div>
+                <div class="question-container">
+                    <h2 id="question-text">題目載入中...</h2>
+                    <div id="options-container" class="options">
+                        <!-- Options will be dynamically injected here -->
+                    </div>
+                    <div id="feedback-message" class="feedback"></div>
+                    <div class="nav-buttons">
+                        <button id="prev-btn" class="btn secondary hidden">上一題</button>
+                        <button id="next-btn" class="btn secondary hidden">下一題</button>
+                        <button id="result-btn" class="btn primary hidden" style="margin-top: 20px;">查看結算成績</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="screen">
+            <h2>結算報告</h2>
+            <div class="final-score-box">
+                <p>您的總分：<span id="final-score" class="highlight">0</span> / 100</p>
+                <p id="evaluation-message"></p>
+            </div>
+            <div class="summary">
+                <h3>答題回顧</h3>
+                <p>完美的答對（一次過）：<span id="perfect-count">0</span> 題</p>
+                <p>稍有猶豫（兩次/三次）：<span id="ok-count">0</span> 題</p>
+                <p>苦戰過關（四次）：<span id="bad-count">0</span> 題</p>
+            </div>
+            <button id="restart-btn" class="btn primary">重新體驗</button>
+        </div>
+    </div>
+
+    <!-- Hint Modal -->
+    <div id="hint-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="modal-close-btn">&times;</span>
+            <h2 style="color: var(--accent-color); margin-top: 0;">💡 提示</h2>
+            <p id="modal-hint-text">這裡會顯示提示</p>
+            <button id="modal-ok-btn" class="btn primary" style="margin-top: 20px;">我知道了</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
